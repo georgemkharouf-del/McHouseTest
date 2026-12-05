@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+        .bookings-container { width: 100%; max-width: 800px; margin: 0 auto; }
+        h1 { color: #333; margin-bottom: 10px; text-align: center; }
+        .intro { color: #666; text-align: center; margin-bottom: 30px; }
+        .date-change-disclaimer { margin: -16px auto 24px; color: #765800; text-align: center; font-weight: 700; }
+        .no-bookings, .booking-card { background: white; padding: 24px; border-radius: 8px; }
+        .booking-card { margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.1); }
+        .booking-header { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 15px; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; }
+        .booking-header span { color: #777; font-size: 14px; }
+        .booking-name { font-size: 18px; color: #333; }
+        .booking-dates { background: #fff3cd; padding: 10px; border-left: 4px solid #d6a900; margin: 10px 0; overflow-wrap: anywhere; }
+        .booking-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px; margin: 15px 0; }
+        .cancel-btn { background: #dc3545; color: white; padding: 10px 20px; border: 0; border-radius: 4px; cursor: pointer; }
+        .booking-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+        .booking-actions button { min-height: 44px; padding: 10px 18px; border: 0; border-radius: 4px; cursor: pointer; }
+        .booking-actions .cancel-btn { background: #dc3545; color: white; }
+        .change-dates-btn { background: #287d45; color: white; }
+        .cancellation-request-note { color: #765800; font-weight: 700; }
+        .back-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin: 24px 8px 0 0; background: #287d45; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; }
+        .payment-panel { margin-top: 16px; padding: 16px; border: 1px solid #b8d9c1; border-radius: 6px; background: #f5fbf6; }
+        .payment-panel > :last-child { margin-bottom: 0; }
+        .payment-deadline { color: #9a3434; font-weight: 700; }
+        .payment-options { margin-top: 12px; }
+        .payment-options summary { min-height: 44px; padding: 10px 0; color: #21633a; font-weight: 700; cursor: pointer; }
+        .payment-method-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+        .payment-method-card { min-width: 0; padding: 12px; border: 1px solid #d8e2df; border-radius: 6px; background: white; text-align: center; }
+        .payment-method-card h3 { margin: 0 0 10px; }
+        .payment-method-card img { display: block; width: min(100%, 220px); height: auto; margin: 0 auto; }
+        .payment-qr-missing { color: #666; font-size: 0.9rem; }
+        .payment-unavailable-message { display: block; text-align: center; }
+        .payment-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-bottom: 8px; padding: 10px 16px; border-radius: 4px; background: #287d45; color: white; font-weight: 700; text-decoration: none; }
+        .payment-link:focus-visible { outline: 3px solid #1b4e2d; outline-offset: 3px; }
+        .payment-link:disabled { background: #68776c; cursor: not-allowed; }
+        .payment-image-button { display: block; max-width: 100%; margin: 0 auto; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+        .payment-image-button:focus-visible { outline: 3px solid #21633a; outline-offset: 3px; }
+        .payment-image-dialog { width: min(640px, calc(100% - 24px)); max-width: none; max-height: calc(100% - 24px); padding: 16px; border: 0; border-radius: 8px; }
+        .payment-image-dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+        .payment-image-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+        .payment-image-dialog-header h2 { margin: 0; font-size: 1.2rem; }
+        .payment-image-dialog-header button { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 4px; background: #287d45; color: white; cursor: pointer; }
+        .payment-image-dialog-image { display: block; max-width: 100%; max-height: calc(100vh - 120px); margin: 0 auto; object-fit: contain; }
+        .paid-status { color: #21633a; font-weight: 700; }
+        .payment-contact-note { color: #666; font-size: 0.9rem; }
+        @media (max-width: 520px) {
+            body { padding: 12px; }
+            .booking-header { align-items: flex-start; flex-direction: column; }
+            .booking-card, .no-bookings { padding: 18px; }
+            .back-btn { display: flex; width: 100%; margin: 12px 0 0; }
+            .booking-actions { flex-direction: column; }
+            .booking-actions button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <main class="bookings-container">
+        <h1>Your Bookings</h1>
+        <p class="intro">Manage your current and past bookings</p>
+        <p class="date-change-disclaimer">Booking dates cannot be changed after any payment has been recorded. Contact the administrator if you need help.</p>
+        <section id="booking-list" aria-live="polite"></section>
+        <a href="calendar.html" class="back-btn">Go to Calendar</a>
+        <a href="home.html" class="back-btn">Back to Home</a>
+    </main>
+    <dialog id="payment-image-dialog" class="payment-image-dialog" aria-labelledby="payment-image-dialog-title">
+        <div class="payment-image-dialog-header">
+            <h2 id="payment-image-dialog-title"></h2>
+            <button id="payment-image-dialog-close" type="button">Close</button>
+        </div>
+        <img id="payment-image-dialog-image" class="payment-image-dialog-image" alt="">
+    </dialog>
+    <script src="Scripts/app.js?v=customer-booking-edits-2"></script>
+</body>
+</html>

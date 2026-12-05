@@ -1,0 +1,18 @@
+RewriteEngine On
+
+Options -Indexes
+
+<FilesMatch "\.(sql|bak|backup|log|env)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "(^|/)(database|private|config)(/|$)">
+    Require all denied
+</FilesMatch>
+
+RewriteRule ^(?:welcome|login|create_account|forgot_password|reset_password|index)\.html$ - [L]
+RewriteRule ^([A-Za-z0-9_-]+\.html)$ page.php?path=$1 [QSA,L]
+
+<FilesMatch "^(db|mail|admin_auth|customer_auth|auth_security|home_content|booking_payments|expire_unpaid_bookings)\.php$">
+    Require all denied
+</FilesMatch>

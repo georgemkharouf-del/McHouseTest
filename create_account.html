@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | McHouse</title>
+    <link rel="stylesheet" href="Styles/stylescreateaccount.css?v=password-hint-red-1">
+</head>
+<body>
+    <main class="form-wrapper">
+        <h1>Create Your Account Here</h1>
+        <p>Fill out the following sections below to create your account and get started!</p>
+        <p id="form-message" class="error-message" role="alert" hidden></p>
+        <form id="account-form" class="account-form">
+            <div class="form-group"><label for="email">Email:</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+            <div class="form-group"><label for="full-name">Full Name:</label><input type="text" id="full-name" name="full_name" autocomplete="name" maxlength="100" required></div>
+            <div class="form-group"><label for="username">Username:</label><input type="text" id="username" name="username" autocomplete="username" required></div>
+            <div class="form-group"><label for="phone">Phone Number:</label><input type="tel" id="phone" name="phone" autocomplete="tel" required></div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" autocomplete="new-password" minlength="12" maxlength="1024" aria-describedby="password-requirements" required>
+                <small class="password-hint" id="password-requirements">At least 12 characters, including uppercase and lowercase letters, a number, and a symbol.</small>
+            </div>
+            <div class="form-group"><label for="confirm-password">Confirm Password:</label><input type="password" id="confirm-password" name="confirm_password" autocomplete="new-password" minlength="12" maxlength="1024" aria-describedby="password-requirements" required></div>
+            <div class="button-row">
+                <button type="submit">Create Account</button>
+                <button type="reset">Clear</button>
+                <a class="account-link" href="login.html">I Already Have an Account</a>
+            </div>
+        </form>
+    </main>
+    <script src="Scripts/app.js?v=account-full-name-1"></script>
+</body>
+</html>

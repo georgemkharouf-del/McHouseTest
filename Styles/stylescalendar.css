@@ -1,0 +1,518 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 20px;
+}
+
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 1rem 0;
+    margin: -20px -20px 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+header nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+.logo {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-btn {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.dropdown-btn:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: white;
+    min-width: 200px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.dropdown-content a {
+    color: #333;
+    padding: 1rem;
+    text-decoration: none;
+    display: block;
+    transition: 0.2s;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.availability-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px auto 22px;
+}
+
+.availability-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid;
+    border-radius: 999px;
+    background: white;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.available-key {
+    color: #21633a;
+    border-color: #b8d9c1;
+}
+
+.unavailable-key {
+    color: #9a3434;
+    border-color: #edc1c1;
+}
+
+.unknown-key {
+    color: #4b5563;
+    border-color: #cbd2d9;
+}
+
+.selected-key {
+    color: #285f82;
+    border-color: #9bbbd1;
+    background: #f4f8fb;
+}
+
+.availability-swatch {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 180ms ease;
+}
+
+.available-key .availability-swatch {
+    background-color: #55a96b;
+}
+
+.unavailable-key .availability-swatch {
+    background-color: #d94b4b;
+}
+
+.unknown-key .availability-swatch {
+    background-color: #9ca3af;
+}
+
+.selected-key .availability-swatch {
+    background-color: #285f82;
+}
+
+.available-key:hover,
+.available-key:focus-within {
+    box-shadow: 0 0 12px rgba(85, 169, 107, 0.24);
+}
+
+.available-key:hover .availability-swatch,
+.available-key:focus-within .availability-swatch {
+    box-shadow: 0 0 0 3px rgba(85, 169, 107, 0.15), 0 0 10px 3px rgba(85, 169, 107, 0.65);
+}
+
+.unavailable-key:hover,
+.unavailable-key:focus-within {
+    box-shadow: 0 0 12px rgba(217, 75, 75, 0.22);
+}
+
+.unavailable-key:hover .availability-swatch,
+.unavailable-key:focus-within .availability-swatch {
+    box-shadow: 0 0 0 3px rgba(217, 75, 75, 0.14), 0 0 10px 3px rgba(217, 75, 75, 0.62);
+}
+
+.selected-key:hover,
+.selected-key:focus-within {
+    box-shadow: 0 0 12px rgba(40, 95, 130, 0.22);
+}
+
+.selected-key:hover .availability-swatch,
+.selected-key:focus-within .availability-swatch {
+    box-shadow: 0 0 0 3px rgba(40, 95, 130, 0.14), 0 0 10px 3px rgba(40, 95, 130, 0.6);
+}
+
+.calendar-container {
+    max-width: 600px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-header a {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 12px;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.calendar-header a:hover {
+    background-color: #0056b3;
+}
+
+table.calendar {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table.calendar th {
+    background-color: #007bff;
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+
+table.calendar td {
+    width: 14.28%;
+    height: 60px;
+    text-align: center;
+    vertical-align: middle;
+    border: 1px solid #ddd;
+    font-weight: bold;
+    transition: box-shadow 180ms ease;
+}
+
+.calendar-day-content {
+    display: flex;
+    min-height: 56px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 2px;
+}
+
+.calendar-day-number {
+    line-height: 1;
+}
+
+.calendar-holiday-label {
+    display: block;
+    max-width: 100%;
+    font-size: 0.58rem;
+    font-weight: 600;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+}
+
+table.calendar td.available {
+    background-color: #90EE90;
+    cursor: pointer;
+}
+
+table.calendar td.available:not(.selected):hover {
+    background-color: #7FD87F;
+    box-shadow: inset 0 0 0 2px rgba(33, 99, 58, 0.32), 0 0 10px rgba(85, 169, 107, 0.6);
+}
+
+table.calendar td.available.selected {
+    background-color: #285f82;
+    color: white;
+}
+
+table.calendar td.available.selected:hover {
+    box-shadow: inset 0 0 0 2px rgba(23, 59, 82, 0.45), 0 0 10px rgba(40, 95, 130, 0.55);
+}
+
+table.calendar td.booked {
+    background-color: #FF6B6B;
+    color: white;
+    cursor: not-allowed;
+}
+
+table.calendar td.booked:hover {
+    box-shadow: inset 0 0 0 2px rgba(154, 52, 52, 0.38), 0 0 10px rgba(217, 75, 75, 0.55);
+}
+
+table.calendar td.availability-unknown {
+    background-color: #e4e7eb;
+    color: #4b5563;
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .availability-key,
+    .availability-swatch,
+    table.calendar td {
+        transition: none;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    header {
+        margin: -12px -12px 0;
+    }
+
+    header nav {
+        padding: 0 14px;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .dropdown-btn {
+        padding: 0.7rem 0.9rem;
+    }
+
+    h1 {
+        font-size: 1.65rem;
+        line-height: 1.2;
+    }
+
+    .calendar-container {
+        padding: 12px;
+    }
+
+    .calendar-header {
+        gap: 8px;
+    }
+
+    .calendar-header a {
+        flex: 0 0 auto;
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+
+    .calendar-header h2 {
+        text-align: center;
+        font-size: 1.15rem;
+    }
+
+    table.calendar th {
+        padding: 7px 2px;
+        font-size: 0.82rem;
+    }
+
+    table.calendar td {
+        height: 48px;
+        font-size: 0.9rem;
+    }
+
+    .calendar-day-content {
+        min-height: 48px;
+    }
+
+    .calendar-holiday-label {
+        font-size: 0.48rem;
+    }
+
+    #booking-form button[type="submit"] {
+        width: min(100%, 340px);
+    }
+}
+
+.back-btn {
+    display: block;
+    text-align: center;
+    margin: 20px auto;
+    background-color: #28a745;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 4px;
+    width: fit-content;
+}
+
+.selected-dates {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+}
+
+.selected-dates h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.selected-dates p {
+    padding: 10px;
+    background-color: white;
+}
+
+.selected-dates .availability-update-message {
+    margin: 8px 0;
+    color: #8e2929;
+    font-weight: 700;
+}
+
+.selected-dates .availability-update-message[hidden] {
+    display: none;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    white-space: pre-line;
+}
+
+.selected-dates .calendar-edit-notice {
+    margin: 8px 0;
+    padding: 10px;
+    border-left: 4px solid #287d45;
+    background: #eef7f0;
+    color: #205a34;
+    font-weight: 700;
+}
+
+.selected-dates .calendar-edit-notice[hidden] {
+    display: none;
+}
+
+#cancel-booking-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-left: 10px;
+    padding: 10px 18px;
+    border-radius: 4px;
+    background: #6c757d;
+    color: white;
+    text-decoration: none;
+}
+
+#cancel-booking-edit[hidden] {
+    display: none;
+}
+
+.selected-dates label {
+    display: block;
+    margin-bottom: 6px;
+    color: #333;
+    font-weight: 700;
+}
+
+.selected-dates input {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background-color: white;
+    color: #333;
+    font: inherit;
+}
+
+#booking-form button[type="submit"] {
+    min-width: min(100%, 280px);
+    min-height: 56px;
+    background-color: #007bff;
+    color: white;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.2;
+    box-shadow: 0 3px 8px rgba(0, 75, 160, 0.22);
+    transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+#booking-form button[type="submit"]:hover:not(:disabled) {
+    background-color: #0056b3;
+    box-shadow: 0 5px 12px rgba(0, 75, 160, 0.3);
+    transform: translateY(-1px);
+}
+
+#booking-form button[type="submit"]:disabled {
+    background-color: #89939d;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+#booking-form button[type="submit"]:disabled:hover {
+    background-color: #89939d;
+    box-shadow: none;
+    transform: none;
+}
+
+#booking-form button[type="submit"]:focus-visible {
+    outline: 3px solid #75b6ff;
+    outline-offset: 3px;
+}
+
+#booking-form button[type="submit"]:active {
+    box-shadow: 0 2px 4px rgba(0, 75, 160, 0.24);
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #booking-form button[type="submit"] {
+        transition: none;
+    }
+}

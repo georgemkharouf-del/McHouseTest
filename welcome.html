@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michigan House Rental Welcome</title>
+    <link rel="stylesheet" href="Styles/styleswelcome.css">
+</head>
+<body>
+        <main class="welcome-content">
+
+            <section class="welcome-message" aria-labelledby="welcome-titles">
+                <h1 id="welcome-title">Welcome to the Kharouf's Michigan House Rental</h1>
+                <p>Please create an account or log in to access the portal.</p>
+                            </section>
+                        <section class="welcome-carousel" id="welcome-carousel" aria-label="Home photos" aria-roledescription="carousel">
+                <div class="welcome-carousel-slides" aria-live="off">
+                    <figure class="welcome-carousel-slide is-active" aria-hidden="false">
+                        <img src="Images/backyard_wildlife1(3-4).PNG" alt="Backyard with wildlife" fetchpriority="high">
+                    </figure>
+                    <figure class="welcome-carousel-slide" aria-hidden="true" inert>
+                        <img src="Images/outdoor_front_view2(3-4).PNG" alt="View of the home from outside" loading="lazy">
+                    </figure>
+                    <figure class="welcome-carousel-slide" aria-hidden="true" inert>
+                        <img src="Images/couch_countertop_kitchen1(4-3).PNG" alt="Living room and kitchen" loading="lazy">
+                    </figure>
+                </div>
+                <button class="welcome-carousel-arrow welcome-carousel-previous" type="button" aria-label="Previous photo" title="Previous photo">&#8592;</button>
+                <button class="welcome-carousel-arrow welcome-carousel-next" type="button" aria-label="Next photo" title="Next photo">&#8594;</button>
+                <div class="welcome-carousel-caption" aria-live="polite">
+                    <span id="welcome-carousel-caption">Backyard with wildlife</span>
+                    <span id="welcome-carousel-count">1 / 3</span>
+                </div>
+                <div class="welcome-carousel-indicators" aria-label="Choose a photo"></div>
+                <button class="welcome-carousel-toggle" id="welcome-carousel-toggle" type="button" aria-label="Pause slideshow" title="Pause slideshow">
+                    <span aria-hidden="true">&#10074;&#10074;</span>
+                </button>
+            </section>
+                <div class="welcome-actions">
+                    <a class="welcome-action welcome-action-primary" href="login.html">Log in</a>
+                    <a class="welcome-action" href="create_account.html">Create account</a>
+                </div>
+        </main>
+    <script src="Scripts/app.js?v=carousel-photo-management-1"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation Request Submitted | McHouse</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background: #f3f5f9;
+            color: #263746;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        header {
+            padding: 1rem clamp(1rem, 5vw, 2rem);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            width: min(100%, 1120px);
+            margin: 0 auto;
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+
+        main {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            padding: clamp(1rem, 5vw, 3rem);
+        }
+
+        .confirmation-container {
+            width: min(100%, 560px);
+            padding: clamp(1.5rem, 5vw, 2.5rem);
+            border-top: 5px solid #667eea;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 14px 36px rgba(38, 55, 70, 0.12);
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 1rem;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #e8f4ec;
+            color: #2f855a;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        h1 {
+            margin: 0 0 0.75rem;
+            color: #6672d8;
+            font-size: clamp(1.6rem, 5vw, 2rem);
+            line-height: 1.2;
+        }
+
+        p {
+            color: #596575;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .countdown {
+            margin: 1.5rem 0 0;
+            padding: 0.9rem 1rem;
+            border-radius: 8px;
+            background: #f3f5fb;
+            color: #4b5563;
+        }
+
+        .calendar-btn {
+            min-height: 48px;
+            margin-top: 1.5rem;
+            padding: 0.8rem 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            transition: filter 180ms ease, transform 180ms ease;
+        }
+
+        .calendar-btn:hover {
+            filter: brightness(0.94);
+            transform: translateY(-1px);
+        }
+
+        .calendar-btn:focus-visible {
+            outline: 3px solid #285f82;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 520px) {
+            .calendar-btn {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .calendar-btn {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">McHouse</div>
+    </header>
+    <main>
+        <section class="confirmation-container" aria-labelledby="confirmation-title">
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h1 id="confirmation-title">Request Submitted</h1>
+            <p>Thank you, <strong id="confirmation-name"></strong>.</p>
+            <p>Your reservation request is pending administrator approval. The selected dates will be held while it is reviewed.</p>
+            <p class="countdown" role="status" aria-live="polite">
+                Returning to the calendar in <strong id="countdown-seconds">10</strong>
+                <span id="countdown-unit">seconds</span>.
+            </p>
+            <a href="calendar.html" class="calendar-btn">Return to Calendar Now</a>
+        </section>
+    </main>
+    <script src="Scripts/app.js"></script>
+</body>
+</html>

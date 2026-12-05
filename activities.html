@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activities | McHouse</title>
+    <link rel="stylesheet" href="Styles/styleshome.css?v=hero-divider-3">
+    <link rel="stylesheet" href="Styles/stylesactivities.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">McHouse</div>
+            <div class="dropdown">
+                <button class="dropdown-btn" type="button">☰ Menu</button>
+                <div class="dropdown-content">
+                    <a href="home.html">Home</a>
+                    <a href="calendar.html">Calendar</a>
+                    <a href="my_bookings.html">My Bookings</a>
+                    <a href="activities.html" aria-current="page">Activities</a>
+                    <a id="account-action" href="logout.html">Log out</a>
+                    <a href="home.html#about">About</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="activities-intro">
+            <h1>Activities</h1>
+        </section>
+
+        <div class="container">
+            <section class="activity-section">
+                <h2>At the House</h2>
+                <div class="activity-grid">
+                    <button class="activity-entry activity-trigger" type="button" aria-haspopup="dialog" aria-controls="activity-dialog"
+                        data-title="Family Walking Trail"
+                        data-what="Enjoy a relaxing walk along a half-mile woodchip trail through the woods behind the home. Surrounded by trees native to the Indiana Dunes region, the trail offers a peaceful way to explore nature, get some fresh air, and enjoy the quiet woodland scenery."
+                        data-where="Inside or around the house"
+                        data-good-to-know="Add equipment, instructions, or a helpful tip">
+                        <h3>Family Walking Trail</h3>
+                    </button>
+                    <button class="activity-entry activity-trigger" type="button" aria-haspopup="dialog" aria-controls="activity-dialog"
+                        data-title="At-Home Activity"
+                        data-what="Add another at-home activity"
+                        data-where="Inside or around the house"
+                        data-good-to-know="Add equipment, instructions, or a helpful tip">
+                        <h3>At-Home Activity</h3>
+                    </button>
+                </div>
+            </section>
+
+            <section class="activity-section nearby">
+                <h2>Nearby</h2>
+                <div class="activity-grid">
+                    <button class="activity-entry activity-trigger" type="button" aria-haspopup="dialog" aria-controls="activity-dialog"
+                        data-title="Food n Drink"
+                        data-what="Explore restaurants, cafes, breweries, wineries, and other places to eat and drink in Michigan City and nearby communities. Dunes Diva shares a local guide to help you find a spot for your visit."
+                        data-where="Michigan City and surrounding areas"
+                        data-good-to-know="Browse the Dunes Diva food and drink guide."
+                        data-link="https://dunesdiva.com/category/food-drink/"
+                        data-link-label="Explore Food &amp; Drink">
+                        <h3>Food n Drink</h3>
+                    </button>
+                    <button class="activity-entry activity-trigger" type="button" aria-haspopup="dialog" aria-controls="activity-dialog"
+                        data-title="Places to Explore"
+                        data-what="Discover attractions, local favorites, and helpful visitor tips around Michigan City and the surrounding area. Dunes Diva's guide is a good place to find ideas for things to see and do during your stay."
+                        data-where="Michigan City and surrounding areas"
+                        data-good-to-know="Browse the Dunes Diva Places to Explore guide."
+                        data-link="https://dunesdiva.com/category/good-to-know/"
+                        data-link-label="Explore Places to Explore">
+                        <h3>Places to Explore</h3>
+                    </button>
+                    <button class="activity-entry activity-trigger" type="button" aria-haspopup="dialog" aria-controls="activity-dialog"
+                        data-title="Local Shops"
+                        data-what="Explore local boutiques, specialty stores, and unique shops in Michigan City and nearby communities. Dunes Diva's shopping guide can help you discover local places to browse and find something special during your visit."
+                        data-where="Michigan City and surrounding areas"
+                        data-good-to-know="Browse the Dunes Diva local shopping guide."
+                        data-link="https://dunesdiva.com/category/shopping/"
+                        data-link-label="Explore Local Shops">
+                        <h3>Local Shops</h3>
+                    </button>
+                </div>
+
+            </section>
+        </div>
+    </main>
+    <dialog class="activity-dialog" id="activity-dialog" aria-labelledby="activity-dialog-title">
+        <div class="activity-dialog-header">
+            <h2 id="activity-dialog-title"></h2>
+            <button class="activity-dialog-close" type="button" aria-label="Close activity details">&times;</button>
+        </div>
+        <dl>
+            <dt>What</dt><dd id="activity-dialog-what"></dd>
+            <dt>Where</dt><dd id="activity-dialog-where"></dd>
+            <dt id="activity-dialog-travel-label" hidden>Travel</dt><dd id="activity-dialog-travel" hidden></dd>
+            <dt>Good to know</dt><dd id="activity-dialog-good-to-know"></dd>
+            <dt id="activity-dialog-link-label" hidden>More</dt><dd id="activity-dialog-link" hidden><a target="_blank" rel="noopener noreferrer"></a></dd>
+        </dl>
+    </dialog>
+    <script src="Scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+.admin-preview-toolbar {
+    position: fixed;
+    z-index: 10000;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 6px max(16px, calc((100vw - 1200px) / 2));
+    border-bottom: 1px solid #d8e2df;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(20, 45, 55, 0.12);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.admin-preview-toolbar a {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 5px;
+    background: #285f82;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.admin-preview-toolbar a:hover {
+    background: #1d4863;
+}
+
+.admin-preview-toolbar a:focus-visible {
+    outline: 3px solid rgba(40, 95, 130, 0.4);
+    outline-offset: 2px;
+}
+
+body {
+    padding-top: 52px !important;
+}

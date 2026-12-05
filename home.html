@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic page settings help browsers render the site consistently on phones and desktops. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michigan City - Home Rental</title>
+    <!-- The version in the stylesheet URL encourages browsers to download the newest hero styles. -->
+    <link rel="stylesheet" href="Styles/styleshome.css?v=hero-divider-3">
+</head>
+<body>
+    <!-- The header stays at the top of the page and keeps the main navigation easy to find. -->
+    <header>
+        <nav>
+            <div class="logo">McHouse</div>
+            <div class="dropdown">
+                <button class="dropdown-btn" type="button">☰ Menu</button>
+                <div class="dropdown-content">
+                    <!-- These links lead to the guest tools and the information sections below. -->
+                    <a href="calendar.html">Calendar</a>
+                    <a href="my_bookings.html">My Bookings</a>
+                    <a href="activities.html">Activities</a>
+                    <a id="account-action" href="logout.html">Log out</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- A short welcome message gives visitors the purpose of the page right away. -->
+        <section class="hero container">
+            <h1>Welcome to the Kharouf's Michigan City Home</h1>
+            <p>Get away and enjoy what Michigan City has to offer!</p>
+        </section>
+
+        <!-- The photo gallery uses JavaScript to move between slides and update the visible controls. -->
+        <section class="home-carousel" aria-label="Home photo gallery">
+            <div class="carousel-stage" id="home-carousel" aria-roledescription="carousel">
+                <div class="carousel-slides" aria-live="off">
+                    <!-- Only the active image is visible; the others remain hidden until selected. -->
+                    <figure class="carousel-slide is-active" aria-hidden="false">
+                        <img src="Images/couch_livingroom_bluerug(4-3).png" alt="Living room with blue rug" fetchpriority="high">
+                    </figure>
+                    <figure class="carousel-slide" aria-hidden="true" inert>
+                        <img src="Images/couch_kitchen2(3-4).PNG" alt="Living room and kitchen" loading="lazy">
+                    </figure>
+                    <figure class="carousel-slide" aria-hidden="true" inert>
+                        <img src="Images/secondfloor_hallway1(3-4).png" alt="Second floor hallway" loading="lazy">
+                    </figure>
+                </div>
+
+                <!-- Simple previous and next arrows let guests browse the photos manually. -->
+                <button class="carousel-arrow carousel-previous" type="button" aria-label="Previous photo" title="Previous photo">
+                    <span aria-hidden="true">&#8592;</span>
+                </button>
+                <button class="carousel-arrow carousel-next" type="button" aria-label="Next photo" title="Next photo">
+                    <span aria-hidden="true">&#8594;</span>
+                </button>
+
+                <!-- This caption and count tell visitors which photo they are currently viewing. -->
+                <div class="carousel-caption" aria-live="polite">
+                    <span id="carousel-caption">Living room with cozy seating space</span>
+                    <span id="carousel-count">1 / 3</span>
+                </div>
+            </div>
+            <div class="carousel-toolbar">
+                <!-- Guests can pause the slideshow when they want to spend more time on a photo. -->
+                <button class="carousel-toggle" id="carousel-toggle" type="button" aria-label="Pause slideshow" title="Pause slideshow">
+                    <span aria-hidden="true">&#10074;&#10074;</span>
+                </button>
+                <!-- JavaScript creates the individual photo buttons inside this area. -->
+                <div class="carousel-indicators" aria-label="Choose a photo"></div>
+            </div>
+        </section>
+
+        <div class="container home-content">
+            <!-- The about section describes the layout, amenities, and overall feel of the rental. -->
+            <section class="info-section" id="about">
+                <h2>About Our Michigan City Home</h2>
+                <p>Welcome to our modern woodland retreat, a unique two-story home surrounded by nature and designed for comfort, relaxation, and spending quality time together. With its distinctive red exterior, peaceful wooded surroundings, and inviting outdoor spaces, this home offers a cozy getaway with plenty of room to spread out and enjoy your stay.
+
+The home features 3 bedrooms, 2 bathrooms, and a spacious open-concept living area that combines the living room and kitchen. The kitchen is equipped with an electric stovetop and convection oven, making it easy to prepare meals and gather around the heart of the home.
+
+On the first floor, you'll find the primary bedroom with a private adjoining bathroom, along with the open living and kitchen area. Upstairs, there are two additional bedrooms, including one with a queen bed and another with two twin beds and access to a private balcony. An office space between the upstairs bedrooms provides a convenient spot to work, read, or enjoy a little quiet time.
+
+Outside, the home is surrounded by trees and natural greenery, creating a peaceful setting to unwind and enjoy the outdoors. Whether you're relaxing inside, enjoying the balcony, or spending time with family and friends, this home offers a comfortable place to slow down and make lasting memories.</p>
+            </section>
+
+            <!-- This final callout moves interested guests directly toward checking availability. -->
+            <section class="info-section">
+                <h2>Ready to plan your getaway?</h2>
+                <p>Check the booking calendar for available dates and reserve your stay. We look forward to welcoming you and helping you make the most of your time at our woodland retreat!</p>
+                <a href="calendar.html" class="cta-button">Check availability</a>
+            </section>
+        </div>
+    </main>
+    <!-- The shared script handles carousel behavior and the account/navigation content. -->
+    <script src="Scripts/app.js?v=carousel-photo-management-1"></script>
+</body>
+</html>

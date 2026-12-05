@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michigan House Rental Calendar</title>
+    <link rel="stylesheet" href="Styles/stylescalendar.css?v=customer-booking-edits-1">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">McHouse</div>
+            <div class="dropdown">
+                <button class="dropdown-btn" type="button">☰ Menu</button>
+                <div class="dropdown-content">
+                    <a href="home.html">Home</a>
+                    <a href="my_bookings.html">My Bookings</a>
+                    <a href="activities.html">Activities</a>
+                    <a href="logout.html">Log out</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <h1>Rental Availability Calendar</h1>
+    <div class="availability-legend" role="group" aria-label="Availability legend">
+        <span class="availability-key available-key">
+            <span class="availability-swatch" aria-hidden="true"></span>
+            <span>Available</span>
+        </span>
+        <span class="availability-key unavailable-key">
+            <span class="availability-swatch" aria-hidden="true"></span>
+            <span>Unavailable</span>
+        </span>
+        <span class="availability-key unknown-key">
+            <span class="availability-swatch" aria-hidden="true"></span>
+            <span>Availability unknown</span>
+        </span>
+        <span class="availability-key selected-key">
+            <span class="availability-swatch" aria-hidden="true"></span>
+            <span>Selected</span>
+        </span>
+    </div>
+
+    <main class="calendar-container">
+        <div class="calendar-header">
+            <a id="previous-month" href="#">← Prev</a>
+            <h2 id="month-title"></h2>
+            <a id="next-month" href="#">Next →</a>
+        </div>
+
+        <table class="calendar">
+            <thead><tr>
+                <th scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th>
+            </tr></thead>
+            <tbody id="calendar-days"></tbody>
+        </table>
+
+        <section class="selected-dates">
+            <h3>Selected Dates:</h3>
+            <p id="selected-list">None</p>
+            <p id="calendar-edit-notice" class="calendar-edit-notice" role="status" hidden></p>
+            <p id="availability-update-message" class="availability-update-message" role="status" aria-live="polite" hidden></p>
+            <label for="selected-day-count">Number of days:</label>
+            <input id="selected-day-count" type="text" value="0" readonly>
+        </section>
+
+        <form id="booking-form" style="text-align: center; margin-top: 20px;">
+            <input type="hidden" id="selected-dates-input" name="selected_dates" value="">
+            <button type="submit">Book Dates</button>
+            <a id="cancel-booking-edit" href="my_bookings.html" hidden>Cancel editing</a>
+        </form>
+    </main>
+
+    <p><a href="home.html" class="back-btn">Back to Home</a></p>
+    <script src="Scripts/holidays.js?v=us-federal-holidays-1"></script>
+    <script src="Scripts/app.js?v=customer-booking-edits-2"></script>
+</body>
+</html>

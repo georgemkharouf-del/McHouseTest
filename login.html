@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="Styles/styleslogin.css?v=password-reset-1">
+</head>
+<body>
+    <main class="container">
+        <h1>Login</h1>
+        <p id="form-message" class="form-message error-message" role="alert" hidden></p>
+        <form id="login-form">
+            <label>Username<input type="text" name="username" autocomplete="username" required></label>
+            <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+            <a class="button-link back-button" href="forgot_password.html">Forgot password?</a>
+            <div class="button-row">
+                <button type="submit">Login</button>
+                <a class="button-link secondary-button" href="create_account.html">I Don't Have an Account</a>
+                <a class="button-link back-button" href="admin_login.php">Administrator login</a>
+                <a class="button-link back-button" href="welcome.html">Back</a>
+            </div>
+        </form>
+    </main>
+    <script src="Scripts/app.js?v=password-reset-1"></script>
+</body>
+</html>
